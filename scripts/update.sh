@@ -109,7 +109,7 @@ update_brew() {
   info "Updating Homebrew..."
 
   brew update
-  brew upgrade
+  brew upgrade --yes
   brew cleanup
 
   finish
