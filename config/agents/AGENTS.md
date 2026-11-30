@@ -53,7 +53,7 @@ These are global defaults shared across all agents on this machine.
 ## Dependency & Lockfile Hygiene
 
 - For projects in `~/Projects/Repos` and `~/Projects/Forks` keep OSS-facing lockfiles and docs on public registries unless project rules say otherwise. Always ensure that lockfiles don't have any private/local registry references when adding or updating dependencies. `~/Projects/Job` can have private registry references.
-- For OSS npm package-manager changes, use normal package-manager commands locally. Agents must run `oss-npm-registry normalize` and `oss-npm-registry check` before committing.
+- For OSS npm package-manager changes, use normal package-manager commands locally.
 
 ## Home Assistant / Frontend Bias
 
