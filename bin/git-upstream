@@ -4,6 +4,7 @@
 # USAGE: git-upstream [branch]
 
 branch=${1-master}
-git fetch upstream
-git co origin $branch
-git merge upstream/$branch
+# Stop on failure, so nothing is merged into the wrong branch
+git fetch upstream &&
+  git checkout "$branch" &&
+  git merge "upstream/$branch"
