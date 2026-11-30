@@ -10,7 +10,6 @@ RESET="${e}[0m"
 BOLD="${e}[1m"
 CYAN="${e}[0;96m"
 RED="${e}[0;91m"
-YELLOW="${e}[0;93m"
 GREEN="${e}[0;92m"
 
 _exists() {
@@ -32,11 +31,34 @@ success() {
   echo -e "${GREEN}${*}${RESET}"
 }
 
-# End section
-finish() {
-  success "Done!"
+# Format a duration in seconds (75 -> 1m 15s)
+duration() {
+  if (( $1 >= 60 )); then
+    echo "$(($1 / 60))m $(($1 % 60))s"
+  else
+    echo "${1}s"
+  fi
+}
+
+# Run a step, then record its result and time for the summary
+SUMMARY=()
+FAILED=0
+
+run_step() {
+  local name=$1 start=$SECONDS code=0 line
+  shift
+
+  # In a subshell, so a step can't change directory or exit for the others
+  ( "$@" ) || code=$?
   echo
-  sleep 1
+
+  line=$(printf '%-10s %7s' "$name" "$(duration $((SECONDS - start)))")
+  if (( code == 0 )); then
+    SUMMARY+=("${GREEN}✓${RESET} ${line}")
+  else
+    SUMMARY+=("${RED}✗${RESET} ${line}   ${RED}exit ${code}${RESET}")
+    FAILED=$((FAILED + 1))
+  fi
 }
 
 # Set directory
@@ -56,7 +78,7 @@ on_start() {
 update_dotfiles() {
   info "Updating dotfiles..."
 
-  cd "$DOTFILES" || exit
+  cd "$DOTFILES" || return
 
   # Never pull over local edits: commit them, or move machine-specific
   # settings to ~/.zshlocal, ~/.gitlocal or custom/
@@ -64,15 +86,10 @@ update_dotfiles() {
     error "You have uncommitted changes in $DOTFILES:"
     git status --short --untracked-files=no
     error "Commit or stash them, then run update again."
-    cd - > /dev/null 2>&1
-    return
+    return 1
   fi
 
-  git pull --rebase --autostash origin master
-  ./install --except shell
-  cd - > /dev/null 2>&1 || exit
-
-  finish
+  git pull --rebase --autostash origin master && ./install --except shell
 }
 
 update_zgenom() {
@@ -81,68 +98,49 @@ update_zgenom() {
   local zgenom_source="${HOME}/.zgenom/zgenom.zsh"
 
   if [[ ! -f "$zgenom_source" ]]; then
-    "$DOTFILES/scripts/zgenom.sh"
+    "$DOTFILES/scripts/zgenom.sh" || return
   fi
 
   zsh -c 'source "${HOME}/.zgenom/zgenom.zsh" && zgenom selfupdate && zgenom update'
-
-  finish
 }
 
 update_mise() {
-  if ! _exists mise; then
-    return
-  fi
-
   info "Updating mise runtimes..."
 
   mise upgrade
-
-  finish
 }
 
 update_brew() {
-  if ! _exists brew; then
-    return
-  fi
-
   info "Updating Homebrew..."
 
-  brew update
-  brew upgrade --yes
-  brew cleanup
-
-  finish
+  # Run all three even if one fails, but report the failure
+  local code=0
+  brew update || code=$?
+  brew upgrade --yes || code=$?
+  brew cleanup || code=$?
+  return "$code"
 }
 
 update_apt() {
-  if ! _exists apt; then
-    return
-  fi
-
   info "Updating Ubuntu and installed packages..."
 
-  sudo apt update
-  sudo apt upgrade -y
-  sudo apt autoremove -y
-  sudo apt autoclean -y
-
-  finish
+  sudo apt update &&
+    sudo apt upgrade -y &&
+    sudo apt autoremove -y &&
+    sudo apt autoclean -y
 }
 
 on_finish() {
-  success "Done!"
+  echo -e "${BOLD}Summary${RESET}"
+  printf '%b\n' "${SUMMARY[@]}"
+  echo
+
+  if (( FAILED > 0 )); then
+    error "${FAILED} of ${#SUMMARY[@]} steps failed. Scroll up for the details."
+    exit 1
+  fi
+
   success "Happy Coding!"
-  echo
-  echo -ne "$RED"'-_-_-_-_-_-_-_-_-_-_-_-_-_-_'
-  echo -e  "$RESET""$BOLD"',------,'"$RESET"
-  echo -ne "$YELLOW"'-_-_-_-_-_-_-_-_-_-_-_-_-_-_'
-  echo -e  "$RESET""$BOLD"'|   /\_/\\'"$RESET"
-  echo -ne "$GREEN"'-_-_-_-_-_-_-_-_-_-_-_-_-_-'
-  echo -e  "$RESET""$BOLD"'~|__( ^ .^)'"$RESET"
-  echo -ne "$CYAN"'-_-_-_-_-_-_-_-_-_-_-_-_-_-_'
-  echo -e  "$RESET""$BOLD"'""  ""'"$RESET"
-  echo
 }
 
 on_error() {
@@ -156,12 +154,12 @@ main() {
   sudo -v
 
   on_start "$*"
-  update_dotfiles "$*"
-  update_zgenom "$*"
-  update_brew "$*"
-  update_mise "$*"
-  update_apt "$*"
-  on_finish "$*"
+  run_step dotfiles update_dotfiles
+  run_step zgenom update_zgenom
+  _exists brew && run_step brew update_brew
+  _exists mise && run_step mise update_mise
+  _exists apt && run_step apt update_apt
+  on_finish
 }
 
 main "$*"
