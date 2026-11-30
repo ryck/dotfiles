@@ -119,6 +119,8 @@ This command refreshes `sudo`, pulls the latest dotfiles, reruns `./install --ex
 
 `update` refuses to pull if the repo has uncommitted changes. Commit them, or move machine-specific settings to `~/.zshlocal`, `~/.gitlocal` or `custom/`.
 
+[`CHANGELOG.md`](./CHANGELOG.md) lists what changed.
+
 ## How `~/.config` works
 
 `~/.config` is a real directory, not a symlink to this repo. Apps can write whatever they want there without touching the repo.

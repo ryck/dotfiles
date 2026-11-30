@@ -1,0 +1,81 @@
+# Changelog
+
+What changed in how these dotfiles work, newest first and grouped by day. Docs, demo recordings and other internal changes are left out.
+
+Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
+
+## 2026-11-30
+
+### Added
+
+- `fancy-ctrl-z` plugin: `Ctrl-Z` on an empty prompt returns to the suspended app. ([ad99e0a](https://github.com/ryck/dotfiles/commit/ad99e0a))
+- `gitignore` plugin: `gi node > .gitignore` writes a template from gitignore.io. ([ad99e0a](https://github.com/ryck/dotfiles/commit/ad99e0a))
+- CI lints the shell scripts with ShellCheck. ([aa82c0c](https://github.com/ryck/dotfiles/commit/aa82c0c))
+
+### Changed
+
+- `update` ends with a ✓/✗ summary of each step, and exits 1 if one fails. ([223dd5a](https://github.com/ryck/dotfiles/commit/223dd5a))
+- `update` upgrades Homebrew packages without asking. ([9657385](https://github.com/ryck/dotfiles/commit/9657385))
+- The prompt uses Starship's full Nerd Font preset and hides the Docker context. ([6020d9c](https://github.com/ryck/dotfiles/commit/6020d9c))
+
+### Fixed
+
+- `git-upstream` checks out the branch, and stops if that fails, instead of merging upstream into the current branch. ([4c259da](https://github.com/ryck/dotfiles/commit/4c259da))
+- `gz` works on filenames with spaces. ([4c259da](https://github.com/ryck/dotfiles/commit/4c259da))
+- fzf-tab loads before autosuggestions and syntax highlighting, as its README asks. ([0849cd1](https://github.com/ryck/dotfiles/commit/0849cd1))
+
+## 2026-11-27
+
+### Changed
+
+- The prompt uses Starship's defaults, shows lines added and removed, and has Nerd Font icons. ([b4402e6](https://github.com/ryck/dotfiles/commit/b4402e6), [7c0943c](https://github.com/ryck/dotfiles/commit/7c0943c))
+- The prompt hides the AWS and gcloud profiles. ([db0bffc](https://github.com/ryck/dotfiles/commit/db0bffc), [d3573b5](https://github.com/ryck/dotfiles/commit/d3573b5))
+
+### Removed
+
+- Unused Homebrew formulae, casks and taps, and every App Store app. ([4a6f4cb](https://github.com/ryck/dotfiles/commit/4a6f4cb), [adfbdaf](https://github.com/ryck/dotfiles/commit/adfbdaf))
+- The whosthere config and the Zed seed. ([adfbdaf](https://github.com/ryck/dotfiles/commit/adfbdaf))
+
+## 2026-11-26
+
+### Added
+
+- `Enter` on an empty prompt in a git repo runs `gst -u .`. ([77df858](https://github.com/ryck/dotfiles/commit/77df858))
+
+### Changed
+
+- The prompt is Starship instead of Spaceship. ([9a07df4](https://github.com/ryck/dotfiles/commit/9a07df4))
+
+## 2026-11-25
+
+### Added
+
+- `git-commit`, `magic-enter` and `aliases` plugins. ([6de47eb](https://github.com/ryck/dotfiles/commit/6de47eb))
+- pnpm aliases plugin. ([da64046](https://github.com/ryck/dotfiles/commit/da64046))
+- `Brewfile.md`, which describes every Homebrew package. ([53a84da](https://github.com/ryck/dotfiles/commit/53a84da))
+
+### Removed
+
+- yarn and bun. ([e82a3bf](https://github.com/ryck/dotfiles/commit/e82a3bf), [02d6423](https://github.com/ryck/dotfiles/commit/02d6423))
+- Unused apps and taps, and the GlobalProtect VPN scripts. ([734d6fd](https://github.com/ryck/dotfiles/commit/734d6fd), [6c5630e](https://github.com/ryck/dotfiles/commit/6c5630e))
+
+## 2026-11-24
+
+### Added
+
+- mise manages Node, Python and Go, and `update` upgrades them. ([1a76787](https://github.com/ryck/dotfiles/commit/1a76787), [c3e581c](https://github.com/ryck/dotfiles/commit/c3e581c))
+- `brew-usage` finds rarely used Homebrew packages. ([887a520](https://github.com/ryck/dotfiles/commit/887a520))
+- `dirhistory`, `copypath`, `copyfile`, `copybuffer` and `uv` plugins. ([e018073](https://github.com/ryck/dotfiles/commit/e018073), [1bbad7e](https://github.com/ryck/dotfiles/commit/1bbad7e))
+
+### Changed
+
+- zgenom loads the plugins. ([9adec37](https://github.com/ryck/dotfiles/commit/9adec37))
+- `~/.config` is a real folder, with one link per app. ([8fa2ada](https://github.com/ryck/dotfiles/commit/8fa2ada))
+- The Brewfile was rebuilt from what's installed. ([5b5b284](https://github.com/ryck/dotfiles/commit/5b5b284))
+- you-should-use replaces alias-tips, and fast-syntax-highlighting replaces zsh-syntax-highlighting. ([1bbad7e](https://github.com/ryck/dotfiles/commit/1bbad7e))
+- `$EDITOR` is VS Code, with a terminal editor as fallback. ([2c44b26](https://github.com/ryck/dotfiles/commit/2c44b26), [5fe1886](https://github.com/ryck/dotfiles/commit/5fe1886))
+
+### Removed
+
+- The yarn, gpg-agent, ssh-agent, codex and node plugins, for a faster startup. ([0c1b0b8](https://github.com/ryck/dotfiles/commit/0c1b0b8), [e338236](https://github.com/ryck/dotfiles/commit/e338236))
+- `trash` and the `rm=trash` alias. ([39c2349](https://github.com/ryck/dotfiles/commit/39c2349))
