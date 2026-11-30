@@ -149,9 +149,10 @@ if ! zgenom saved; then
     zgenom load tinted-theming/tinted-shell
     zgenom load MichaelAquilina/zsh-you-should-use
     zgenom load hlissner/zsh-autopair
+    # Before plugins that wrap widgets (syntax highlighting, autosuggestions)
+    zgenom load Aloxaf/fzf-tab
     zgenom load zdharma-continuum/fast-syntax-highlighting
     zgenom load zsh-users/zsh-autosuggestions
-    zgenom load Aloxaf/fzf-tab
     zgenom load ntnyq/omz-plugin-pnpm # pnpm aliases (p, pa, pr, pd…) and PNPM_HOME
 
     # Files
