@@ -134,6 +134,8 @@ if ! zgenom saved; then
     zgenom ohmyzsh plugins/git-commit
     zgenom ohmyzsh plugins/magic-enter
     zgenom ohmyzsh plugins/aliases
+    zgenom ohmyzsh plugins/fancy-ctrl-z
+    zgenom ohmyzsh plugins/gitignore
 
     # Like cd but with z-zsh capabilities
     if command -v zoxide >/dev/null 2>&1; then
