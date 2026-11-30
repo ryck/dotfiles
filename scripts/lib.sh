@@ -2,6 +2,9 @@
 
 # Colors and output helpers shared by bootstrap.sh and update.sh (sourced, not run)
 
+# Each script uses only some of the colors
+# shellcheck disable=SC2034
+
 e='\033'
 RESET="${e}[0m"
 BOLD="${e}[1m"

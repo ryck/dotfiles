@@ -38,6 +38,7 @@
 ## Testing Guidelines
 
 - There is no top-level automated test suite for dotfiles changes.
+- CI (`.github/workflows/ci.yml`) runs ShellCheck on `install`, `scripts/` and the shell scripts in `bin/`, failing on warnings and errors.
 - For script/config changes, validate by running the affected script directly (for example `./install`, `./scripts/update.sh`) in a safe environment.
 
 ## Commit & Pull Request Guidelines
