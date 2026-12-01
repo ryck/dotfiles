@@ -34,7 +34,7 @@ alias x+='chmod +x'
 alias open='open_command'
 alias o='open'
 alias oo='open .'
-alias term='open -a iterm.app'
+alias term='open -a ghostty.app'
 
 # Run scripts
 alias update="$DOTFILES/scripts/update.sh"

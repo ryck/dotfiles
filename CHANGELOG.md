@@ -4,6 +4,12 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-01
+
+### Changed
+
+- `term` opens Ghostty instead of iTerm.
+
 ## 2026-11-30
 
 ### Added

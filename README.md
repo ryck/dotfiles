@@ -195,7 +195,7 @@ Aliases are going to make your work fast and enjoyable. See code in `$DOTFILES/l
   - **`open <FILE>`** — open file from terminal.
   - **`o <FILE>`** — open file from terminal.
   - **`oo`** — open current folder.
-  - **`term`** — open iTerm.
+  - **`term`** — open Ghostty.
 - macOS
   - **`show`** / **`hide`** — show or hide hidden files in Finder.
   - **`cleanup`** — recursively delete `.DS_Store` files.
