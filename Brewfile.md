@@ -101,13 +101,13 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | [syntax-highlight](https://github.com/sbarex/SourceCodeSyntaxHighlight) | Quick Look previews for source code |
 | [imageoptim](https://imageoptim.com/mac) | Shrink image file sizes |
 | [vorssaint](https://github.com/vorssaint/vorssaint-utils) | Menu bar keep-awake, system monitor and volume mixer |
+| [tinycast](https://tinycast.dev/) | App launcher |
 
 ## Media
 
 | Cask | Description |
 | --- | --- |
 | [iina](https://iina.io/) | Modern macOS media player |
-| [tinycast](https://tinycast.dev/) | App launcher |
 
 ## Terminals & editors
 

@@ -82,10 +82,10 @@ cask "the-unarchiver"
 cask "syntax-highlight"
 cask "imageoptim"
 cask "vorssaint"
+cask "tinycast"
 
 # Media
 cask "iina"
-cask "tinycast"
 
 # Terminals & editors
 cask "ghostty"
