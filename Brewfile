@@ -47,7 +47,6 @@ brew "direnv"     # per-directory env vars
 brew "ncdu"       # disk usage
 brew "fastfetch"  # system info
 brew "prettyping" # nicer ping
-brew "wifi-password"
 brew "sinelaw/fresh/fresh" # terminal editor, $EDITOR fallback (see .zshrc)
 brew "taylorwilsdon/tap/reclaimed"
 
