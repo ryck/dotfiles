@@ -14,6 +14,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 - `term` opens Ghostty instead of iTerm.
 - Dotbot is updated from 1.19.0 to 1.24.1, so `./install` prints only what it changes.
+- mise manages pnpm (latest 12.x) instead of Homebrew, and login shells find mise's tools.
 
 ## 2026-11-30
 

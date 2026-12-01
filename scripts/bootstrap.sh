@@ -155,7 +155,7 @@ install_runtimes() {
     return
   fi
 
-  info "Installing runtimes with mise (node, python, go)..."
+  info "Installing runtimes with mise (node, python, go, pnpm)..."
 
   # ~/.config/mise/config.toml is linked by ./install
   mise install

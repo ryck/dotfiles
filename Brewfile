@@ -55,9 +55,8 @@ brew "taylorwilsdon/tap/reclaimed"
 # ------------------------------------------------------------------------------
 # Runtimes & dev tools
 # ------------------------------------------------------------------------------
-brew "mise"       # node, python, go, ruby versions (see config/mise)
+brew "mise"       # node, python, go, ruby, pnpm versions (see config/mise)
 brew "uv"         # Python packages and tools
-brew "pnpm"
 brew "rust"
 brew "tailwindcss"
 brew "watchman"   # file watching for Jest / React Native

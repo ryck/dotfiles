@@ -20,7 +20,7 @@ There are tons of useful things in here:
 - Automatically closing and deleting of quotes and brackets when you type them.
 - Browser-like substring search for history.
 - [zgenom](https://github.com/jandamm/zgenom) (maintained fork of zgen) for dependency management.
-- [mise](https://mise.jdx.dev) for Node, Python and Go versions (replaces nvm, fnm and pyenv).
+- [mise](https://mise.jdx.dev) for Node, Python, Go and pnpm versions (replaces nvm, fnm and pyenv).
 - [Atuin](https://atuin.sh) for searchable, synced shell history on `Ctrl-R`.
 - [fzf](https://github.com/junegunn/fzf) and [fzf-tab](https://github.com/Aloxaf/fzf-tab) for fuzzy file, folder and completion pickers.
 - VS Code as `$EDITOR`, with the [fresh](https://github.com/sinelaw/fresh) terminal editor as fallback.
@@ -56,7 +56,7 @@ Missing feature? Fork this repo and make it better.
 
 ### Tools
 
-- **[mise](https://mise.jdx.dev)** manages Node (LTS), Python (latest) and Go (latest), replacing nvm, fnm and pyenv. `update` upgrades them, and `bootstrap.sh` installs them.
+- **[mise](https://mise.jdx.dev)** manages Node (LTS), Python (latest), Go (latest) and pnpm (latest 12.x), replacing nvm, fnm and pyenv. `update` upgrades them, and `bootstrap.sh` installs them.
 - **New CLI tools:** [atuin](https://atuin.sh) (history search on `Ctrl-R`), [lazygit](https://github.com/jesseduffield/lazygit), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [jq](https://jqlang.org), [yq](https://github.com/mikefarah/yq), [btop](https://github.com/aristocratos/btop), [tealdeer](https://github.com/tealdeer-rs/tealdeer), [uv](https://docs.astral.sh/uv/), [hyperfine](https://github.com/sharkdp/hyperfine) (benchmarking).
 - **Brewfile** is rebuilt from what's actually installed on my Mac, with unused apps removed. Third-party taps are marked `trusted: true`. [`Brewfile.md`](./Brewfile.md) explains how to use it and describes every package.
 - **[`brew-usage`](./bin/brew-usage)** lists installed Homebrew packages by when you last used them, to find ones to remove.
@@ -99,7 +99,7 @@ cd $HOME/.dotfiles
 ./install
 ```
 
-On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages:
+On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages:
 
 ```sh
 ./scripts/bootstrap.sh

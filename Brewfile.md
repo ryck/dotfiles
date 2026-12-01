@@ -72,9 +72,8 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 
 | Package | Description |
 | --- | --- |
-| [mise](https://mise.jdx.dev/) | Node, Python and Go versions (see [`config/mise`](./config/mise/config.toml)) |
+| [mise](https://mise.jdx.dev/) | Node, Python, Go and pnpm versions (see [`config/mise`](./config/mise/config.toml)) |
 | [uv](https://docs.astral.sh/uv/) | Fast Python package and tool manager |
-| [pnpm](https://pnpm.io/) | Fast, disk-efficient JS package manager |
 | [rust](https://www.rust-lang.org/) | Rust compiler and Cargo |
 | [tailwindcss](https://tailwindcss.com) | Tailwind CSS CLI |
 | [watchman](https://meta.github.io/watchman/) | File watching for Jest and React Native |
