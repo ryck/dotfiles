@@ -20,6 +20,10 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 - `wifi-password` from the Brewfile, as it no longer works.
 
+### Fixed
+
+- `ls` with a folder or file (`ls src`) lists it, instead of failing with an invalid `--hyperlink` value.
+
 ## 2026-11-30
 
 ### Added

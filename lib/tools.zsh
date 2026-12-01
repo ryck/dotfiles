@@ -15,7 +15,7 @@ fi
 # https://github.com/eza-community/eza
 if _exists eza; then
   unalias ls 2>/dev/null
-  alias ls='eza --icons --header --git --hyperlink'
+  alias ls='eza --icons --header --git --hyperlink=auto'
   alias lt='eza --icons --tree'
   unalias l 2>/dev/null
   alias l='ls -l'
