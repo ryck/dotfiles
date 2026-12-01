@@ -8,7 +8,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 ### Added
 
-- CI runs `./install` in an empty home folder, and Dependabot opens a PR each month when Dotbot has changed.
+- CI runs `./install` in an empty home folder, and Dependabot checks monthly for a new Dotbot release.
 
 ### Changed
 

@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Opens a PR when Dotbot changes. It follows Dotbot's master, not its releases.
+  # Opens a PR when Dotbot has a new release. It ignores untagged commits.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
