@@ -9,6 +9,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 ### Changed
 
 - `term` opens Ghostty instead of iTerm.
+- Dotbot is updated from 1.19.0 to 1.24.1, so `./install` prints only what it changes.
 
 ## 2026-11-30
 
