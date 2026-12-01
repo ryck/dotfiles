@@ -6,6 +6,10 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 ## 2026-12-01
 
+### Added
+
+- CI runs `./install` in an empty home folder, and Dependabot opens a PR each month when Dotbot has changed.
+
 ### Changed
 
 - `term` opens Ghostty instead of iTerm.

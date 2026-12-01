@@ -40,7 +40,8 @@
 ## Testing Guidelines
 
 - There is no top-level automated test suite for dotfiles changes.
-- CI (`.github/workflows/ci.yml`) runs ShellCheck on `install`, `scripts/` and the shell scripts in `bin/`, failing on warnings and errors.
+- CI (`.github/workflows/ci.yml`) runs ShellCheck on `install`, `scripts/` and the shell scripts in `bin/`, failing on warnings and errors. It also runs `./install --except shell` in an empty home folder.
+- Dependabot (`.github/dependabot.yml`) opens a PR each month when Dotbot has changed.
 - For script/config changes, validate by running the affected script directly (for example `./install`, `./scripts/update.sh`) in a safe environment.
 
 ## Commit & Pull Request Guidelines

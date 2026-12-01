@@ -19,3 +19,20 @@ jobs:
         run: |
           shellcheck --version
           shellcheck --external-sources --severity=warning install scripts/*.sh $(grep -lE '^#!.*\b(ba)?sh$' bin/*)
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Links everything into an empty home, twice, so a Dotbot update is tested
+      # before it's merged. The shell steps would install things, so skip them.
+      - name: Install into an empty home
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir "$HOME"
+          ./install --except shell
+          ./install --except shell
+          test "$HOME/.zshrc" -ef home/.zshrc
+          test "$HOME/.config/starship" -ef config/starship
+          test -z "$(find -L "$HOME" -type l)"
