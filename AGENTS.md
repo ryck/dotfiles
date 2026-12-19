@@ -33,7 +33,7 @@
 
 The owner's interactive zsh, which agents often run in, is not a stock shell. Expect these:
 
-- `noclobber` is on (`home/.zshrc`): `>` refuses to overwrite an existing file. Use `>|` to overwrite on purpose, or `>>` to append.
+- `noclobber` is on (`home/.zshrc`): `>` refuses to overwrite an existing file, and `>>` refuses to create a missing one. Use `>|` to overwrite on purpose, and `>>|` to append to a file that may not exist yet.
 - `rm`, `cp` and `mv` are aliased to `-i` (oh-my-zsh `common-aliases`): they ask before deleting or overwriting, and without a TTY they skip the file. Use `command rm`, `command cp`, `command mv` (or `-f`) when you mean it.
 - `ls` is `eza` (icons, header, git column), `cat` is `bat` (`BAT_STYLE=full`), `top` is `btop` and `grep` adds `--color` (`lib/tools.zsh`). Use `command ls` / `command cat` when output is parsed or must be plain.
 - `cd` is zoxide's `z`: an unknown path can jump to a frecent match instead of failing. Use `builtin cd` when the exact path matters.
