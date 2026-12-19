@@ -79,7 +79,7 @@ That's about **4× faster** than the original setup, with more features. Most of
 
 ## Installation
 
-Tell Git who you are using these commands:
+Tell Git who you are using these commands (`bootstrap` also asks for them when `~/.gitlocal` has none):
 
 ```sh
 git config -f ~/.gitlocal user.email "email@yoursite.com"

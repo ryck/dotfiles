@@ -8,6 +8,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 ### Added
 
+- `bootstrap` asks for your Git name and email when `~/.gitlocal` doesn't have them.
 - `AGENTS.md` lists the shell settings that trip up coding agents: `noclobber`, `rm`/`cp`/`mv -i`, `ls`/`cat`/`cd` swapped for eza, bat and zoxide, global aliases and pagers.
 
 ## 2026-12-01

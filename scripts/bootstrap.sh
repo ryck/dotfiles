@@ -89,6 +89,39 @@ install_git() {
   finish
 }
 
+setup_git_identity() {
+  info "Checking your Git identity in ~/.gitlocal..."
+
+  if ! _exists git; then
+    error "Error: Git is not available, skipping identity"
+    return
+  fi
+
+  local name email
+  name=$(git config -f "$HOME/.gitlocal" user.name || true)
+  email=$(git config -f "$HOME/.gitlocal" user.email || true)
+
+  if [ -n "$name" ] && [ -n "$email" ]; then
+    success "Git knows you as $name <$email>. Skipping..."
+    finish
+    return
+  fi
+
+  echo "Git needs your name and email to commit. Leave blank to skip."
+
+  if [ -z "$name" ]; then
+    read -r -p "Your name: " name
+    [ -n "$name" ] && git config -f "$HOME/.gitlocal" user.name "$name"
+  fi
+
+  if [ -z "$email" ]; then
+    read -r -p "Your email: " email
+    [ -n "$email" ] && git config -f "$HOME/.gitlocal" user.email "$email"
+  fi
+
+  finish
+}
+
 install_zsh() {
   info "Trying to detect installed Zsh..."
 
@@ -221,6 +254,7 @@ main() {
   on_start "$*"
   install_homebrew "$*"
   install_git "$*"
+  setup_git_identity "$*"
   install_zsh "$*"
   install_software "$*"
   install_runtimes "$*"
