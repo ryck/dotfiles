@@ -8,6 +8,9 @@ export GPG_TTY=$(tty)
 # Hide Homebrew's environment hints
 export HOMEBREW_NO_ENV_HINTS=1
 
+# `brew bundle` installs what's missing without upgrading the rest (`update` upgrades)
+export HOMEBREW_BUNDLE_NO_UPGRADE=1
+
 # Java (Zulu 17), used by Android / React Native builds
 if [[ -d /Library/Java/JavaVirtualMachines/zulu-17.jdk ]]; then
   export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
