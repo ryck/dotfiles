@@ -17,6 +17,10 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 - Colima runs containers instead of Docker Desktop, with Homebrew's `docker`, `docker-compose`, `docker-buildx` and `docker-credential-helper`.
 - `brew bundle` only installs what's missing and leaves upgrades to `update` (`HOMEBREW_BUNDLE_NO_UPGRADE`).
 
+### Removed
+
+- Rancher Desktop's `~/.rd/bin` from `PATH`.
+
 ## 2026-12-01
 
 ### Added
