@@ -10,6 +10,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 - `~/.docker/config.json` is seeded, so `docker compose` and `docker buildx` find Homebrew's plugins and registry logins go to the macOS Keychain.
 - `bootstrap` asks for your Git name and email when `~/.gitlocal` doesn't have them.
+- `rex-app`, a terminal multiplexer with persistent sessions, in the Brewfile.
 - `AGENTS.md` lists the shell settings that trip up coding agents: `noclobber`, `rm`/`cp`/`mv -i`, `ls`/`cat`/`cd` swapped for eza, bat and zoxide, global aliases and pagers.
 
 ### Changed

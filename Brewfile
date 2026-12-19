@@ -94,6 +94,7 @@ cask "iina"
 # Terminals & editors
 cask "ghostty"
 cask "iterm2"
+cask "rex-app"     # terminal multiplexer with persistent sessions
 cask "visual-studio-code"
 
 

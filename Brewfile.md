@@ -120,6 +120,7 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | --- | --- |
 | [ghostty](https://ghostty.org/) | GPU-accelerated terminal (main terminal, see [`config/ghostty`](./config/ghostty/config)) |
 | [iterm2](https://iterm2.com/) | Terminal emulator |
+| [rex-app](https://www.superlogical.com/rex) | Terminal multiplexer with persistent sessions |
 | [visual-studio-code](https://code.visualstudio.com/) | Code editor, the `$EDITOR` |
 
 ## Development
