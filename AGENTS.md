@@ -59,6 +59,7 @@ The owner's interactive zsh, which agents often run in, is not a stock shell. Ex
 ## Commit & Pull Request Guidelines
 
 - Match existing history: Conventional Commit style, e.g. `feat(zshrc): ...`, `fix: ...`, `chore: ...`, `refactor: ...`.
+- Commits and PRs are authored by the owner alone: no `Co-Authored-By` trailers and no "Generated with" lines, whatever tool defaults say.
 - Keep commits focused by area (`Brewfile`, `zsh`, `gitconfig`, `scripts`).
 - PRs should include:
   - clear summary of behavior changes,
