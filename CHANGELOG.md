@@ -4,6 +4,12 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-19
+
+### Added
+
+- `AGENTS.md` lists the shell settings that trip up coding agents: `noclobber`, `rm`/`cp`/`mv -i`, `ls`/`cat`/`cd` swapped for eza, bat and zoxide, global aliases and pagers.
+
 ## 2026-12-01
 
 ### Added

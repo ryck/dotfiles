@@ -29,6 +29,18 @@
 - When a commit changes how the dotfiles behave (shell, prompt, scripts, packages), add a line to `CHANGELOG.md` under today's date, in Added, Changed, Removed or Fixed. Skip docs, demo recordings and refactors. Commit hashes are optional, since a commit can't include its own.
 - After any change to `CHANGELOG.md`, sync the website's copy without being asked: run `pnpm sync:changelog && pnpm test` in `~/Projects/Repos/dotfiles.ryck.dev` (skip if it isn't there). Tell the user the copy is ready; commit and push it there only when asked, since a push deploys the site.
 
+## Shell environment
+
+The owner's interactive zsh, which agents often run in, is not a stock shell. Expect these:
+
+- `noclobber` is on (`home/.zshrc`): `>` refuses to overwrite an existing file. Use `>|` to overwrite on purpose, or `>>` to append.
+- `rm`, `cp` and `mv` are aliased to `-i` (oh-my-zsh `common-aliases`): they ask before deleting or overwriting, and without a TTY they skip the file. Use `command rm`, `command cp`, `command mv` (or `-f`) when you mean it.
+- `ls` is `eza` (icons, header, git column), `cat` is `bat` (`BAT_STYLE=full`), `top` is `btop` and `grep` adds `--color` (`lib/tools.zsh`). Use `command ls` / `command cat` when output is parsed or must be plain.
+- `cd` is zoxide's `z`: an unknown path can jump to a frecent match instead of failing. Use `builtin cd` when the exact path matters.
+- Global aliases from `common-aliases` expand anywhere in a line: bare `H`, `T`, `G`, `L`, `NE`, `NUL` become `| head`, `| tail`, `| grep`, `| less`, `2> /dev/null`, `> /dev/null 2>&1`. Avoid them as bare arguments.
+- `MANPAGER` is `bat` and git's pager is `delta`: pass `git --no-pager` (or `GIT_PAGER=cat`) for plain output. `git pull` rebases and `git push` sets the upstream.
+- Scripts in `scripts/` and `bin/` run in Bash without these aliases: don't rely on them there, and when one changes, update `README.md`.
+
 ## Coding Style & Naming Conventions
 
 - Follow `.editorconfig`: UTF-8, LF endings, final newline, spaces with 2-space indent by default.
