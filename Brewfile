@@ -2,7 +2,7 @@
 # https://github.com/Homebrew/homebrew-bundle
 #
 #   brew bundle check     # what's missing
-#   brew bundle           # install everything
+#   brew bundle           # install what's missing (no upgrades: HOMEBREW_BUNDLE_NO_UPGRADE)
 #   brew bundle cleanup   # list what's installed but not listed here
 
 # ------------------------------------------------------------------------------
@@ -62,6 +62,11 @@ brew "watchman"   # file watching for Jest / React Native
 brew "cocoapods"
 brew "cfssl"
 brew "pygments"
+brew "colima"         # containers: runs Docker in a lightweight VM (replaces Docker Desktop)
+brew "docker"         # docker CLI
+brew "docker-compose" # `docker compose` (plugin dir set in seed/.docker/config.json)
+brew "docker-buildx"  # `docker buildx`
+brew "docker-credential-helper" # keeps registry logins in the macOS Keychain
 
 # ------------------------------------------------------------------------------
 # Cask
@@ -74,7 +79,6 @@ cask "font-hasklug-nerd-font"
 cask "font-jetbrains-mono"
 
 # Utils
-cask "rectangle"
 cask "pearcleaner"
 cask "gpg-suite"
 cask "dropbox"
@@ -95,7 +99,6 @@ cask "visual-studio-code"
 
 # Development
 cask "github"
-cask "docker-desktop"
 cask "android-platform-tools"
 cask "zulu@17"
 cask "yaak"

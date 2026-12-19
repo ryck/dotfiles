@@ -6,7 +6,7 @@ The [`Brewfile`](./Brewfile) lists every Homebrew formula, cask and Mac App Stor
 
 ```sh
 brew bundle check     # show what's missing
-brew bundle           # install everything missing
+brew bundle           # install everything missing, without upgrading the rest
 brew bundle cleanup   # list installed packages that aren't in the Brewfile
 brew bundle cleanup --force   # uninstall them
 ```
@@ -79,6 +79,11 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | [cocoapods](https://cocoapods.org/) | iOS/macOS dependency manager |
 | [cfssl](https://cfssl.org/) | Cloudflare's TLS/PKI toolkit |
 | [pygments](https://pygments.org/) | Syntax highlighter (`pygmentize`) |
+| [colima](https://github.com/abiosoft/colima) | Runs Docker in a lightweight VM, instead of Docker Desktop (`colima start`) |
+| [docker](https://docs.docker.com/engine/reference/commandline/cli/) | `docker` CLI |
+| [docker-compose](https://docs.docker.com/compose/) | `docker compose`, found through [`seed/.docker/config.json`](./seed/.docker/config.json) |
+| [docker-buildx](https://docs.docker.com/build/) | `docker buildx` |
+| [docker-credential-helper](https://github.com/docker/docker-credential-helpers) | Keeps registry logins in the macOS Keychain |
 
 ## Fonts
 
@@ -122,7 +127,6 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | Cask | Description |
 | --- | --- |
 | [github](https://desktop.github.com/) | GitHub Desktop |
-| [docker-desktop](https://www.docker.com/products/docker-desktop) | Containers |
 | [android-platform-tools](https://developer.android.com/tools/releases/platform-tools) | `adb` and `fastboot` |
 | [zulu@17](https://www.azul.com/downloads/) | OpenJDK 17 (used as `JAVA_HOME`) |
 | [yaak](https://yaak.app/) | REST, GraphQL and gRPC client |
