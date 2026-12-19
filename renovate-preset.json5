@@ -1,0 +1,59 @@
+// Shared Renovate config for my sites. Each repo's renovate.json extends it:
+//   { "extends": ["github>ryck/dotfiles:renovate-preset.json5"] }
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    // Dependency dashboard issue, semantic commits, known monorepos grouped
+    "config:recommended",
+    // A lockfile-only refresh, for updates to dependencies' dependencies
+    ":maintainLockFilesWeekly",
+    // Patches and minors merge themselves once CI passes, for packages at 1.0
+    // or later; majors, and anything before 1.0, wait for me
+    ":automergeStableNonMajor",
+  ],
+
+  // One batch a week, before the working day
+  timezone: "Europe/London",
+  schedule: ["before 6am on monday"],
+
+  // Like pnpm's minimumReleaseAge and ncu's --cooldown: nothing under a day
+  // old, so a bad release has time to be pulled first
+  minimumReleaseAge: "1 day",
+  internalChecksFilter: "strict",
+
+  // Conventional Commits, as every repo uses: chore(deps): …
+  semanticCommits: "enabled",
+
+  // Raise the range too (^1.9.0 → ^1.10.0), as `pnpm ncu` does
+  rangeStrategy: "bump",
+  postUpdateOptions: ["pnpmDedupe"],
+
+  packageRules: [
+    // Left alone: engines are minimums, not versions to chase (packageManager
+    // pins pnpm), and overrides only patch an advisory until its parent does
+    {
+      matchDepTypes: ["engines", "pnpm.overrides", "pnpm-workspace.overrides"],
+      enabled: false,
+    },
+    // A published package's peer ranges only ever widen (^18 || ^19 → … || ^20),
+    // so raising the floor never drops support for its users
+    { matchDepTypes: ["peerDependencies"], rangeStrategy: "widen" },
+    // The weekly lockfile refresh stays within the ranges, so it merges itself too
+    { matchUpdateTypes: ["lockFileMaintenance"], automerge: true },
+    // Packages that move together, so they land in one PR
+    { matchPackageNames: ["@tanstack/**"], groupName: "TanStack" },
+    {
+      matchPackageNames: ["playwright", "@playwright/**", "@axe-core/playwright"],
+      groupName: "Playwright",
+    },
+    {
+      matchPackageNames: ["oxlint", "oxfmt"],
+      groupName: "oxc",
+    },
+    {
+      matchPackageNames: ["@types/**"],
+      matchUpdateTypes: ["patch", "minor"],
+      groupName: "type definitions",
+    },
+  ],
+}
