@@ -35,6 +35,13 @@
       matchDepTypes: ["engines", "pnpm.overrides", "pnpm-workspace.overrides"],
       enabled: false,
     },
+    // .nvmrc holds just a major, like 26, so CI gets its latest release; only
+    // a new major is worth a PR, and engines.node moves with it by hand
+    {
+      matchManagers: ["nvm"],
+      matchUpdateTypes: ["minor", "patch"],
+      enabled: false,
+    },
     // A published package's peer ranges only ever widen (^18 || ^19 → … || ^20),
     // so raising the floor never drops support for its users
     { matchDepTypes: ["peerDependencies"], rangeStrategy: "widen" },
