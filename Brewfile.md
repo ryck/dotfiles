@@ -98,7 +98,6 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 
 | Cask | Description |
 | --- | --- |
-| [rectangle](https://rectangleapp.com/) | Window snapping with keyboard shortcuts |
 | [pearcleaner](https://itsalin.com/appInfo/?id=pearcleaner) | Uninstall apps and their leftover files |
 | [gpg-suite](https://gpgtools.org/) | GPG keys and agent (signs git commits) |
 | [dropbox](https://www.dropbox.com/) | Cloud storage |
@@ -106,7 +105,7 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | [syntax-highlight](https://github.com/sbarex/SourceCodeSyntaxHighlight) | Quick Look previews for source code |
 | [imageoptim](https://imageoptim.com/mac) | Shrink image file sizes |
 | [vorssaint](https://github.com/vorssaint/vorssaint-utils) | Menu bar keep-awake, system monitor and volume mixer |
-| [tinycast](https://tinycast.dev/) | App launcher |
+| [tinycast](https://tinycast.dev/) | App launcher and window snapping |
 
 ## Media
 
