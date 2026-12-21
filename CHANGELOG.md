@@ -8,7 +8,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 
 ### Added
 
-- `scripts/macos.sh` applies macOS settings, run by `bootstrap`. The Globe key does nothing and Spotlight lets go of `⌘Space`, so tinycast can use them for dictation and its launcher.
+- `scripts/macos.sh` applies optional macOS settings, offered by `bootstrap`. The Globe key does nothing, Spotlight lets go of `⌘Space` and macOS Dictation has no shortcut, so tinycast can use them for dictation and its launcher.
 
 ### Removed
 

@@ -187,7 +187,16 @@ setup_macos() {
     return
   fi
 
-  info "Applying macOS settings..."
+  info "Optional macOS settings (scripts/macos.sh):"
+  echo "- the Globe (fn) key does nothing"
+  echo "- Spotlight's ⌘Space and ⌥⌘Space shortcuts are off"
+  echo "- macOS Dictation's shortcut is off"
+  echo "These free the keys for tinycast. Skip them if you don't use it."
+  read -p "Do you want to apply them? [y/N] " -n 1 answer
+  echo
+  if [ "${answer}" != "y" ]; then
+    return
+  fi
 
   "$DOTFILES/scripts/macos.sh"
 
