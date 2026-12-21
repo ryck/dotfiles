@@ -99,11 +99,13 @@ cd $HOME/.dotfiles
 ./install
 ```
 
-On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages:
+On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages. It also applies the macOS settings in [`scripts/macos.sh`](./scripts/macos.sh), such as the Globe key doing nothing and Spotlight letting go of `⌘Space`, so tinycast can use both:
 
 ```sh
 ./scripts/bootstrap.sh
 ```
+
+Run `./scripts/macos.sh` on its own to apply those settings again.
 
 `./install` also links [`config/agents/AGENTS.md`](./config/agents/AGENTS.md) into supported agent config directories when those directories already exist: `~/.codex`, `~/.cursor`, `~/.config/github-copilot`, `~/.config/opencode`, and `~/.claude` (as `CLAUDE.md`).
 

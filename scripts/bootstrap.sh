@@ -182,6 +182,18 @@ install_software() {
   finish
 }
 
+setup_macos() {
+  if [ "$(uname)" != "Darwin" ]; then
+    return
+  fi
+
+  info "Applying macOS settings..."
+
+  "$DOTFILES/scripts/macos.sh"
+
+  finish
+}
+
 install_runtimes() {
   if ! _exists mise; then
     error "Error: mise is not available, skipping runtimes"
@@ -257,6 +269,7 @@ main() {
   setup_git_identity "$*"
   install_zsh "$*"
   install_software "$*"
+  setup_macos "$*"
   install_runtimes "$*"
   install_npm "$*"
   on_finish "$*"

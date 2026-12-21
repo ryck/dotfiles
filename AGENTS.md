@@ -7,7 +7,7 @@
 - `seed/`: app-owned configs (mirroring `$HOME` paths) that apps rewrite themselves. They're copied once by `scripts/seed.sh`, never linked.
 - `lib/`: shared Zsh modules loaded by shell config (`aliases.zsh`, `exports.zsh`, `functions.zsh`, `tools.zsh`, `smartdots.zsh`, `lscolors.zsh`).
 - `bin/`: small executable utilities available on PATH (`git-upstream`, `git-cleanup`, `password`).
-- `scripts/`: maintenance scripts for this repository (`bootstrap.sh`, `update.sh`, `projects.sh`, `zgenom.sh`, `seed.sh`, `sync.sh`), plus `lib.sh`, the output helpers sourced by `bootstrap.sh` and `update.sh`.
+- `scripts/`: maintenance scripts for this repository (`bootstrap.sh`, `update.sh`, `projects.sh`, `zgenom.sh`, `seed.sh`, `sync.sh`, `macos.sh`), plus `lib.sh`, the output helpers sourced by `bootstrap.sh` and `update.sh`.
 - `custom/`: local, gitignored `*.zsh` overrides (an extension point; never commit them). The owner's personal settings belong in `lib/`.
 - `dotbot/`: vendored Dotbot submodule used by `./install` to create links from `install.conf.yaml`.
 
@@ -21,6 +21,7 @@
 - `./scripts/zgenom.sh`: clone or update the `~/.zgenom` plugin manager.
 - `./scripts/seed.sh`: copy `seed/` files into `$HOME` if they're missing.
 - `./scripts/sync.sh [--pull]`: diff live app-owned configs against `seed/` (or copy them back).
+- `./scripts/macos.sh`: apply macOS settings with `defaults write` (run by `bootstrap.sh`, safe to rerun).
 
 ## Workflow
 
