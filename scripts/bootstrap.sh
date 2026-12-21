@@ -188,10 +188,12 @@ setup_macos() {
   fi
 
   info "Optional macOS settings (scripts/macos.sh):"
-  echo "- the Globe (fn) key does nothing"
-  echo "- Spotlight's ⌘Space and ⌥⌘Space shortcuts are off"
-  echo "- macOS Dictation's shortcut is off"
-  echo "These free the keys for tinycast. Skip them if you don't use it."
+  echo "- Globe key, Spotlight's ⌘Space and Dictation's shortcut freed for tinycast"
+  echo "- faster key repeat, no smart quotes, smart dashes or autocorrect"
+  echo "- Finder: list view, extensions, path and status bars, ~/Library shown"
+  echo "- Dock hidden, Spaces in a fixed order, top-right corner locks the screen"
+  echo "- screenshots in ~/Pictures/Screenshots, expanded save and print dialogs"
+  echo "Every line is explained in scripts/macos.sh."
   read -p "Do you want to apply them? [y/N] " -n 1 answer
   echo
   if [ "${answer}" != "y" ]; then

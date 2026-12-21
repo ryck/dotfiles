@@ -99,7 +99,7 @@ cd $HOME/.dotfiles
 ./install
 ```
 
-On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages. It then asks whether to apply the optional macOS settings in [`scripts/macos.sh`](./scripts/macos.sh): the Globe key does nothing, and Spotlight's `⌘Space` and macOS Dictation's shortcut are turned off, so tinycast can take them over.
+On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages. It then asks whether to apply the optional [macOS settings](#macos-settings).
 
 ```sh
 ./scripts/bootstrap.sh
@@ -322,6 +322,21 @@ Dotfiles also include some functions that will make your life easier. See code i
 - **`git-cleanup [--force]`** — removes old Git branches.
 - **`git-fork <original-author>`** — add remote upstream.
 - **`git-upstream [branch]`** — sync branch with upstream (defaults to `master`).
+
+### macOS settings
+
+Optional, so [`bootstrap`](./scripts/bootstrap.sh) asks before applying them. Run [`scripts/macos.sh`](./scripts/macos.sh) on its own to apply them again; every line in it is explained. No `sudo`, nothing deleted, nothing that weakens security.
+
+> **Last tested on macOS 27.3** (26C62), 21 December 2026. Apple renames and drops these settings between releases, so check them after a macOS upgrade.
+
+- **Keyboard and typing:** the Globe (fn) key does nothing, so tinycast can use it for dictation. Fastest key repeat, with press-and-hold kept for accents. Tab moves through every control in dialogs. No smart quotes, smart dashes or autocorrect.
+- **Shortcuts:** Spotlight's `⌘Space` and `⌥⌘Space` and the Dictation shortcut are off, so tinycast can take them over. Spotlight's index stays on.
+- **Trackpad:** tap to click is off.
+- **Dock, Spaces and hot corners:** the Dock hides itself at icon size 35. Spaces stay in a fixed order. The top-right corner starts the screen saver, which asks for the password straight away (`sysadminctl` asks for yours the first time).
+- **Finder:** list view, every file extension, path and status bars, folders first, search in the current folder, no warning when changing an extension, `~/Library` shown, and no `.DS_Store` files on network or USB drives.
+- **Dialogs and documents:** save and print dialogs open expanded, new documents save to disk rather than iCloud, and TextEdit starts in plain text.
+- **Screenshots:** saved to `~/Pictures/Screenshots`, without the window shadow.
+- **Other apps:** Time Machine stops offering new disks for backups, and Photos doesn't open when a phone is plugged in.
 
 ## Resources
 

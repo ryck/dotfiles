@@ -21,7 +21,7 @@
 - `./scripts/zgenom.sh`: clone or update the `~/.zgenom` plugin manager.
 - `./scripts/seed.sh`: copy `seed/` files into `$HOME` if they're missing.
 - `./scripts/sync.sh [--pull]`: diff live app-owned configs against `seed/` (or copy them back).
-- `./scripts/macos.sh`: optional macOS settings with `defaults write` (`bootstrap.sh` asks first; safe to rerun). Comment every line.
+- `./scripts/macos.sh`: optional macOS settings with `defaults write` (`bootstrap.sh` asks first; safe to rerun). Comment every line. When it changes, or after testing it on a new macOS version, update its "Last tested" line, the README's "macOS settings" section and the website's reference page together.
 
 ## Workflow
 
