@@ -56,7 +56,7 @@ Missing feature? Fork this repo and make it better.
 
 ### Tools
 
-- **[mise](https://mise.jdx.dev)** manages Node (LTS), Python (latest), Go (latest) and pnpm (latest 12.x), replacing nvm, fnm and pyenv. `update` upgrades them, and `bootstrap.sh` installs them.
+- **[mise](https://mise.jdx.dev)** manages the latest stable Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. `update` upgrades them, and `bootstrap.sh` installs them.
 - **New CLI tools:** [atuin](https://atuin.sh) (history search on `Ctrl-R`), [lazygit](https://github.com/jesseduffield/lazygit), [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd), [jq](https://jqlang.org), [yq](https://github.com/mikefarah/yq), [btop](https://github.com/aristocratos/btop), [tealdeer](https://github.com/tealdeer-rs/tealdeer), [uv](https://docs.astral.sh/uv/), [hyperfine](https://github.com/sharkdp/hyperfine) (benchmarking).
 - **Brewfile** is rebuilt from what's actually installed on my Mac, with unused apps removed. Third-party taps are marked `trusted: true`. [`Brewfile.md`](./Brewfile.md) explains how to use it and describes every package.
 - **[`brew-usage`](./bin/brew-usage)** lists installed Homebrew packages by when you last used them, to find ones to remove.
@@ -327,15 +327,13 @@ Dotfiles also include some functions that will make your life easier. See code i
 
 [mise](https://mise.jdx.dev) installs and switches Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. The global versions are set in [`config/mise/config.toml`](./config/mise/config.toml), linked to `~/.config/mise/config.toml`:
 
-- `node = "lts"`: the current Node LTS.
-- `python = "latest"` and `go = "latest"`: the newest release.
-- `pnpm = "12"`: the newest 12.x, never 13.
+- `node`, `python`, `go` and `pnpm` are all `"latest"`: the newest stable release, skipping betas and release candidates.
 
-These are rules, not exact versions. Write `"3.14"` for the newest 3.14.x, or `"3.14.2"` to pin one.
+Staying on an older or pinned version is each project's call, in its own files (below). These are rules, not exact versions: a project can write `"24"` for the newest 24.x, or `"24.11.1"` to pin one.
 
 - **Per project:** a project's `mise.toml` or `.tool-versions` wins inside its folder, and so do `.nvmrc`, `.node-version` and `.python-version`.
 - **Shell:** the Oh My Zsh `mise` plugin switches versions as you `cd` between projects. [`.zprofile`](./home/.zprofile) puts mise's shims on `PATH` for login shells that don't load `.zshrc`.
-- **`bootstrap`** runs `mise install` on a new Mac. **`update`** runs `mise upgrade`, which installs the newest version each rule allows. A `"12"` never jumps to 13: edit the rule for that.
+- **`bootstrap`** runs `mise install` on a new Mac. **`update`** runs `mise upgrade`, which installs the newest version each rule allows. A project's `"24"` never jumps to 26: it edits its own rule for that.
 - **Old versions** stay until nothing uses them, then mise prunes them.
 - **Handy commands:** `mise ls` (installed and active versions, and which file set them), `mise outdated` (what `update` would upgrade), `mise use node@26` (set a version for the current project).
 

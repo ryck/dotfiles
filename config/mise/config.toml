@@ -5,8 +5,12 @@
 # Respect .nvmrc / .node-version / .python-version in projects
 idiomatic_version_file_enable_tools = ["node", "python"]
 
+# Global tools follow the newest stable release ("latest" skips betas, alphas
+# and release candidates). Projects that need older or pinned versions say so
+# in their own mise.toml, .tool-versions, .nvmrc, .node-version or
+# .python-version, which win inside their folder.
 [tools]
-node = "lts"
+node = "latest"
 python = "latest"
 go = "latest"
-pnpm = "12" # latest 12.x
+pnpm = "latest"

@@ -4,6 +4,12 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-22
+
+### Changed
+
+- mise's global Node and pnpm follow the latest stable release, like Python and Go, instead of Node LTS and pnpm 12.x. Projects pin older versions in their own files.
+
 ## 2026-12-21
 
 ### Added
