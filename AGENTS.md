@@ -27,6 +27,7 @@
 
 - `README.md` should always be up-to-date with the codebase.
 - When changes made to configuration in `home`, `bin` or `lib`, keep `README.md` updated to reflect these changes.
+- When a package is added to, changed in or removed from `Brewfile`, update its row in `Brewfile.md` (short description and link) in the same commit.
 - When a commit changes how the dotfiles behave (shell, prompt, scripts, packages), add a line to `CHANGELOG.md` under today's date, in Added, Changed, Removed or Fixed. Skip docs, demo recordings and refactors. Commit hashes are optional, since a commit can't include its own.
 - After any change to `CHANGELOG.md`, sync the website's copy without being asked: run `pnpm sync:changelog && pnpm test` in `~/Projects/Repos/dotfiles.ryck.dev` (skip if it isn't there). Tell the user the copy is ready; commit and push it there only when asked, since a push deploys the site.
 

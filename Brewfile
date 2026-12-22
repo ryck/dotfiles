@@ -4,6 +4,9 @@
 #   brew bundle check     # what's missing
 #   brew bundle           # install what's missing (no upgrades: HOMEBREW_BUNDLE_NO_UPGRADE)
 #   brew bundle cleanup   # list what's installed but not listed here
+#
+# Brewfile.md describes and links every package: add, change or remove its
+# row along with the line here.
 
 # ------------------------------------------------------------------------------
 # Taps
