@@ -323,6 +323,22 @@ Dotfiles also include some functions that will make your life easier. See code i
 - **`git-fork <original-author>`** — add remote upstream.
 - **`git-upstream [branch]`** — sync branch with upstream (defaults to `master`).
 
+### Runtimes (mise)
+
+[mise](https://mise.jdx.dev) installs and switches Node, Python, Go and pnpm, replacing nvm, fnm and pyenv. The global versions are set in [`config/mise/config.toml`](./config/mise/config.toml), linked to `~/.config/mise/config.toml`:
+
+- `node = "lts"`: the current Node LTS.
+- `python = "latest"` and `go = "latest"`: the newest release.
+- `pnpm = "12"`: the newest 12.x, never 13.
+
+These are rules, not exact versions. Write `"3.14"` for the newest 3.14.x, or `"3.14.2"` to pin one.
+
+- **Per project:** a project's `mise.toml` or `.tool-versions` wins inside its folder, and so do `.nvmrc`, `.node-version` and `.python-version`.
+- **Shell:** the Oh My Zsh `mise` plugin switches versions as you `cd` between projects. [`.zprofile`](./home/.zprofile) puts mise's shims on `PATH` for login shells that don't load `.zshrc`.
+- **`bootstrap`** runs `mise install` on a new Mac. **`update`** runs `mise upgrade`, which installs the newest version each rule allows. A `"12"` never jumps to 13: edit the rule for that.
+- **Old versions** stay until nothing uses them, then mise prunes them.
+- **Handy commands:** `mise ls` (installed and active versions, and which file set them), `mise outdated` (what `update` would upgrade), `mise use node@26` (set a version for the current project).
+
 ### macOS settings
 
 Optional, so [`bootstrap`](./scripts/bootstrap.sh) asks before applying them. Run [`scripts/macos.sh`](./scripts/macos.sh) on its own to apply them again; every line in it is explained. No `sudo`, nothing deleted, nothing that weakens security.
