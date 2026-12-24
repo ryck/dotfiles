@@ -113,6 +113,7 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | Cask | Description |
 | --- | --- |
 | [iina](https://iina.io/) | Modern macOS media player |
+| [spotify](https://www.spotify.com/) | Music streaming |
 
 ## Terminals & editors
 

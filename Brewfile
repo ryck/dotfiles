@@ -94,6 +94,7 @@ cask "tinycast"
 
 # Media
 cask "iina"
+cask "spotify"
 
 # Terminals & editors
 cask "ghostty"

@@ -9,6 +9,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 ### Added
 
 - ffmpeg, for converting, recording and streaming audio and video.
+- Spotify.
 
 ## 2026-12-22
 
