@@ -2,6 +2,9 @@
 
 The [`Brewfile`](./Brewfile) lists every Homebrew formula, cask and Mac App Store app this Mac should have. [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile) reads it, so one command sets up a new machine.
 
+> [!WARNING]
+> This is my list, not a recommended one: `brew bundle` installs every line, about 80 apps and tools, and the taps are marked trusted. Read it and remove what you don't want before you run it on your Mac.
+
 ## How to use it
 
 ```sh

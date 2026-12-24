@@ -101,6 +101,9 @@ cd $HOME/.dotfiles
 
 On a new Mac, then bootstrap it. This installs Homebrew, Git and Zsh, everything in the [`Brewfile`](./Brewfile) (including `mise`), the Node/Python/Go runtimes and pnpm from [`config/mise`](./config/mise/config.toml) via `mise install`, and a few global npm packages. It then asks whether to apply the optional [macOS settings](#macos-settings).
 
+> [!WARNING]
+> `bootstrap.sh` installs everything in the Brewfile, about 80 apps and tools picked for my Mac, and trusts its third-party taps. Read [`Brewfile.md`](./Brewfile.md) and remove what you don't want before running it.
+
 ```sh
 ./scripts/bootstrap.sh
 ```
