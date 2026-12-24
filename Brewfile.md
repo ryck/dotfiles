@@ -64,6 +64,7 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | [ncdu](https://dev.yorhel.nl/ncdu) | Disk usage explorer |
 | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | System info |
 | [prettyping](https://denilsonsa.github.io/prettyping/) | Nicer `ping` output |
+| [ffmpeg](https://ffmpeg.org/) | Convert, record and stream audio and video |
 | [fresh](https://github.com/sinelaw/fresh) | Terminal text editor, the `$EDITOR` fallback |
 | [reclaimed](https://github.com/taylorwilsdon/reclaimed) | Disk usage analyzer with iCloud support |
 

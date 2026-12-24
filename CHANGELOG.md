@@ -4,6 +4,12 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-24
+
+### Added
+
+- ffmpeg, for converting, recording and streaming audio and video.
+
 ## 2026-12-22
 
 ### Changed

@@ -50,6 +50,7 @@ brew "direnv"     # per-directory env vars
 brew "ncdu"       # disk usage
 brew "fastfetch"  # system info
 brew "prettyping" # nicer ping
+brew "ffmpeg"     # convert, record and stream audio and video
 brew "sinelaw/fresh/fresh" # terminal editor, $EDITOR fallback (see .zshrc)
 brew "taylorwilsdon/tap/reclaimed"
 
