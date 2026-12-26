@@ -350,7 +350,7 @@ Optional, so [`bootstrap`](./scripts/bootstrap.sh) asks before applying them. Ru
 - **Shortcuts:** Spotlight's `⌘Space` and `⌥⌘Space` and the Dictation shortcut are off, so tinycast can take them over. Spotlight's index stays on.
 - **Trackpad:** tap to click is off.
 - **Dock, Spaces and hot corners:** the Dock hides itself at icon size 35. Spaces stay in a fixed order. The top-right corner starts the screen saver, which asks for the password straight away (`sysadminctl` asks for yours the first time).
-- **Finder:** list view, every file extension, path and status bars, folders first, search in the current folder, no warning when changing an extension, `~/Library` shown, and no `.DS_Store` files on network or USB drives.
+- **Finder:** list view, every file extension, path and status bars, the sidebar with Tags collapsed, folders first, search in the current folder, no warning when changing an extension, `~/Library` shown, external drives and removable media on the Desktop (not the internal disk), and no `.DS_Store` files on network or USB drives.
 - **Dialogs and documents:** save and print dialogs open expanded, new documents save to disk rather than iCloud, and TextEdit starts in plain text.
 - **Screenshots:** saved to `~/Pictures/Screenshots`, without the window shadow.
 - **Other apps:** Time Machine stops offering new disks for backups, and Photos doesn't open when a phone is plugged in.

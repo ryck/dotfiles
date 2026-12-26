@@ -143,6 +143,12 @@ defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write com.apple.finder ShowPathbar -bool true
 # Status bar with item count and free space
 defaults write com.apple.finder ShowStatusBar -bool true
+# Sidebar shown in every window
+defaults write com.apple.finder ShowSidebar -bool true
+# Sidebar's Tags section starts collapsed (Apple's key really is "Sction")
+defaults write com.apple.finder SidebarTagsSctionDisclosedState -bool false
+# Sidebar favourites (Applications, Desktop, Documents, Downloads, Projects)
+# live in a binary file macOS gives no command for, so set them by hand.
 # Folders before files when sorting by name
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
 # Search the current folder, not the whole Mac (SCcf)
@@ -151,6 +157,13 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 # Show ~/Library, which macOS hides by default
 chflags nohidden ~/Library
+
+# Desktop: no icon for the internal disk...
+defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
+# ...but one for external drives...
+defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true
+# ...and for removable media such as SD cards and disk images
+defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 
 # No .DS_Store files on network shares...
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true

@@ -4,6 +4,12 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-26
+
+### Added
+
+- `scripts/macos.sh` also sets the Finder sidebar (shown, Tags collapsed) and which drives appear on the Desktop: external drives and removable media, not the internal disk.
+
 ## 2026-12-24
 
 ### Added
