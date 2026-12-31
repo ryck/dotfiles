@@ -158,7 +158,7 @@ I suggest you to organize project folder as follows:
 | `Ctrl-R` | Search history with [Atuin](https://atuin.sh). Press `Ctrl-R` again to switch between all history, this machine, this session, and this folder. |
 | `↑` / `↓` | Search history for commands starting with what you've typed |
 | `Tab` | Completion menu you can fuzzy-search ([fzf-tab](https://github.com/Aloxaf/fzf-tab)) |
-| `Ctrl-T` | Pick a file with fzf and insert its path |
+| `Ctrl-T` | Pick a file with fzf and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, `.gitignore`d files left out) |
 | `Esc` then `C` | Pick a folder with fzf and `cd` into it (`Option-C` if your terminal sends Option as Alt) |
 | `Esc` `Esc` | Re-run the current or previous command with `sudo` |
 | `Ctrl-O` | Copy what you've typed to the clipboard without running it |

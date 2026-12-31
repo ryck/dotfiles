@@ -33,6 +33,17 @@ if _exists bat; then
   alias cat='bat'
 fi
 
+# fzf lists files with fd: fast, includes dotfiles, skips .git and
+# whatever .gitignore excludes (Ctrl-T, Alt-C and **<Tab> completion)
+# https://github.com/sharkdp/fd
+if _exists fd; then
+  export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  _fzf_compgen_path() { fd --hidden --exclude .git . "$1"; }
+  _fzf_compgen_dir() { fd --type d --hidden --exclude .git . "$1"; }
+fi
+
 # Lazygit
 # https://github.com/jesseduffield/lazygit
 if _exists lazygit; then

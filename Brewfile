@@ -48,8 +48,10 @@ brew "glow"       # markdown renderer in terminal
 brew "yazi"       # terminal file explorer
 brew "direnv"     # per-directory env vars
 brew "ncdu"       # disk usage
+brew "dust"       # du as a tree with size bars
 brew "fastfetch"  # system info
 brew "prettyping" # nicer ping
+brew "axel"       # download accelerator
 brew "ffmpeg"     # convert, record and stream audio and video
 brew "sinelaw/fresh/fresh" # terminal editor, $EDITOR fallback (see .zshrc)
 brew "taylorwilsdon/tap/reclaimed"

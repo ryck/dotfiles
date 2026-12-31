@@ -65,8 +65,10 @@ Run these from the repo root, or pass `--file ~/.dotfiles/Brewfile` from anywher
 | [yazi](https://yazi-rs.github.io) | Terminal file manager |
 | [direnv](https://direnv.net/) | Per-directory environment variables |
 | [ncdu](https://dev.yorhel.nl/ncdu) | Disk usage explorer |
+| [dust](https://github.com/bootandy/dust) | `du` as a tree with size bars |
 | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | System info |
 | [prettyping](https://denilsonsa.github.io/prettyping/) | Nicer `ping` output |
+| [axel](https://github.com/axel-download-accelerator/axel) | Download accelerator: fetches a file over several connections |
 | [ffmpeg](https://ffmpeg.org/) | Convert, record and stream audio and video |
 | [fresh](https://github.com/sinelaw/fresh) | Terminal text editor, the `$EDITOR` fallback |
 | [reclaimed](https://github.com/taylorwilsdon/reclaimed) | Disk usage analyzer with iCloud support |

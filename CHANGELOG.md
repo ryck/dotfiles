@@ -4,6 +4,16 @@ What changed in how these dotfiles work, newest first and grouped by day. Docs, 
 
 Changes before 24 November 2026 are in the [commit history](https://github.com/ryck/dotfiles/commits/8fa2ada~1).
 
+## 2026-12-31
+
+### Added
+
+- dust, `du` as a tree with size bars, and axel, a download accelerator.
+
+### Changed
+
+- fzf lists files and folders with fd (`Ctrl-T`, `Alt-C` and its path completion): dotfiles included, `.git` and `.gitignore`d files left out.
+
 ## 2026-12-26
 
 ### Added
