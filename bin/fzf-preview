@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# Preview a file in fzf: Markdown rendered with glow, everything else with bat.
+# Set as Ctrl-T's preview in lib/tools.zsh; works in any fzf too:
+#
+#   fzf --preview 'fzf-preview {}'
+
+file="$1"
+# fzf says how wide the preview pane is; fall back to 80 columns
+width="${FZF_PREVIEW_COLUMNS:-80}"
+
+case "$file" in
+  *.md | *.markdown)
+    # Piped glow drops its colours unless given a style; "auto" picks one.
+    # Its input is closed: glow waits on open input instead of reading the file.
+    if command -v glow >/dev/null; then
+      exec glow --style=auto --width="$width" "$file" </dev/null
+    fi
+    ;;
+esac
+
+# Numbers forced on, since fzf runs previews without a terminal
+exec bat --color=always --decorations=always --style=numbers --line-range=:300 "$file"

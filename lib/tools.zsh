@@ -44,6 +44,20 @@ if _exists fd; then
   _fzf_compgen_dir() { fd --type d --hidden --exclude .git . "$1"; }
 fi
 
+# fzf previews: Ctrl-T shows the file with bin/fzf-preview (Markdown rendered
+# by glow, the rest by bat). In both pickers, Ctrl-/ hides or shows the preview.
+if _exists bat; then
+  export FZF_CTRL_T_OPTS="--preview 'fzf-preview {}' --bind 'ctrl-/:toggle-preview'"
+fi
+
+# Folder previews with eza: Alt-C shows a two-level tree, and fzf-tab shows
+# a folder's contents while completing cd (z, once zoxide's alias expands)
+# https://github.com/Aloxaf/fzf-tab
+if _exists eza; then
+  export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=always {}' --bind 'ctrl-/:toggle-preview'"
+  zstyle ':fzf-tab:complete:(cd|z|__zoxide_z):*' fzf-preview 'eza -1 --color=always --icons=always $realpath'
+fi
+
 # Lazygit
 # https://github.com/jesseduffield/lazygit
 if _exists lazygit; then

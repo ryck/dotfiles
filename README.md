@@ -157,9 +157,9 @@ I suggest you to organize project folder as follows:
 | --- | --- |
 | `Ctrl-R` | Search history with [Atuin](https://atuin.sh). Press `Ctrl-R` again to switch between all history, this machine, this session, and this folder. |
 | `↑` / `↓` | Search history for commands starting with what you've typed |
-| `Tab` | Completion menu you can fuzzy-search ([fzf-tab](https://github.com/Aloxaf/fzf-tab)) |
-| `Ctrl-T` | Pick a file with fzf and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, `.gitignore`d files left out) |
-| `Esc` then `C` | Pick a folder with fzf and `cd` into it (`Option-C` if your terminal sends Option as Alt) |
+| `Tab` | Completion menu you can fuzzy-search ([fzf-tab](https://github.com/Aloxaf/fzf-tab)); after `cd`, it previews each folder's contents |
+| `Ctrl-T` | Pick a file with fzf, previewed with `bat` (`glow` for Markdown), and insert its path (listed by [fd](https://github.com/sharkdp/fd): dotfiles included, `.gitignore`d files left out) |
+| `Esc` then `C` | Pick a folder with fzf, previewed as an `eza` tree, and `cd` into it (`Option-C` if your terminal sends Option as Alt) |
 | `Esc` `Esc` | Re-run the current or previous command with `sudo` |
 | `Ctrl-O` | Copy what you've typed to the clipboard without running it |
 | `Ctrl-Z` | Return to the app you suspended with `Ctrl-Z`. With text typed, set it aside until after the next command (`fancy-ctrl-z`) |
@@ -255,6 +255,7 @@ Dotfiles also include some functions that will make your life easier. See code i
 
 - [`brew-usage`](./bin/brew-usage) — list installed Homebrew formulae and apps by when you last used them, to spot ones you can remove.
 - [`emptytrash`](./bin/emptytrash) — empty the Trash on all mounted volumes and the main HDD.
+- [`fzf-preview`](./bin/fzf-preview) — preview a file for fzf: Markdown rendered with `glow`, the rest with `bat` (used by `Ctrl-T`).
 - [`git-cleanup`](./bin/git-cleanup) — removes old Git branches and does other cleanup.
 - [`git-fork`](./bin/git-fork) — add remote upstream.
 - [`git-upstream`](./bin/git-upstream) — sync branch with upstream.
@@ -325,6 +326,28 @@ Dotfiles also include some functions that will make your life easier. See code i
 - **`git-cleanup [--force]`** — removes old Git branches.
 - **`git-fork <original-author>`** — add remote upstream.
 - **`git-upstream [branch]`** — sync branch with upstream (defaults to `master`).
+
+### Fuzzy finding (fzf)
+
+[fzf](https://github.com/junegunn/fzf) takes any list, lets you type a few letters to narrow it, and pastes what you pick. Files and folders come from [fd](https://github.com/sharkdp/fd), so dotfiles show up and `.git` and anything `.gitignore` excludes stay out. Set up in [`lib/tools.zsh`](./lib/tools.zsh).
+
+| Key | What it does |
+| --- | --- |
+| `Ctrl-T` | Pick files and paste their paths, with a preview: `glow` for Markdown, `bat` for the rest ([`fzf-preview`](./bin/fzf-preview)) |
+| `Esc` then `C` | Pick a folder below this one and `cd` into it, previewed as an `eza` tree (`Option-C` if your terminal sends Option as Alt) |
+| `Tab` | Fuzzy completion menu ([fzf-tab](https://github.com/Aloxaf/fzf-tab)). After `cd`, it previews each folder's contents |
+| `**` then `Tab` | fzf completion for what goes there: `vim src/**`, `cd ~/Projects/**`, `kill -9 **` (processes), `ssh **` (hosts), `export **` (variables) |
+| `Ctrl-R` | History search, but that's [Atuin](https://atuin.sh), not fzf |
+
+Inside the picker: `↑`/`↓` or `Ctrl-J`/`Ctrl-K` to move, `Tab` to mark several, `Enter` to accept, `Esc` to cancel, and `Ctrl-/` to hide or show the preview. Search syntax: `src test` matches both words, `'exact` matches literally, `^start` and `end$` anchor, `!skip` excludes, `a | b` matches either.
+
+It also works as a pick-one step in your own commands:
+
+```sh
+rg -l TODO | fzf --preview 'fzf-preview {}'   # files with TODOs, previewed
+git branch | fzf | xargs git switch           # switch branch
+brew list | fzf -m | xargs brew uninstall     # uninstall several
+```
 
 ### Runtimes (mise)
 

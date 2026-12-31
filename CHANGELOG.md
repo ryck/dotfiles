@@ -13,6 +13,7 @@ Changes before 24 November 2026 are in the [commit history](https://github.com/r
 ### Changed
 
 - fzf lists files and folders with fd (`Ctrl-T`, `Alt-C` and its path completion): dotfiles included, `.git` and `.gitignore`d files left out.
+- fzf previews what you're picking: files on `Ctrl-T` (Markdown with `glow`, the rest with `bat`, via the new `fzf-preview`), folder trees with `eza` on `Alt-C`, and folder contents when `Tab` completes `cd`. `Ctrl-/` hides or shows the preview.
 
 ## 2026-12-26
 
